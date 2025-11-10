@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualización de Datos Médicos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .header {
+            text-align: center;
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .chart-section {
+            background-color: white;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .chart-section h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .chart-img {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            display: block;
+            margin: 0 auto;
+        }
+        .description {
+            margin-top: 15px;
+            color: #555;
+            line-height: 1.6;
+        }
+        .stats {
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .button:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🏥 Análisis de Datos de Examinación Médica</h1>
+        <p>Visualización de factores de riesgo cardiovascular</p>
+    </div>
+
+    <div class="stats">
+        <h3>📊 Información del Dataset</h3>
+        <p><strong>Total de registros:</strong> ~5000 pacientes</p>
+        <p><strong>Variables analizadas:</strong> Edad, sexo, altura, peso, presión arterial, colesterol, glucosa, hábitos de fumar, alcohol, actividad física y enfermedades cardiovasculares</p>
+    </div>
+
+    <div class="chart-section">
+        <h2>📈 Gráfico Categórico - Factores de Riesgo por Condición Cardiovascular</h2>
+        <img src="catplot.png" alt="Gráfico categórico de factores de riesgo" class="chart-img">
+        <div class="description">
+            <p>Este gráfico muestra la distribución de diferentes factores de riesgo (colesterol, glucosa, fumar, alcohol, actividad física y sobrepeso) separados por aquellos que tienen enfermedades cardiovasculares (cardio = 1) y los que no (cardio = 0).</p>
+            <ul>
+                <li><strong>Azul (0):</strong> Valores normales/ausencia del factor</li>
+                <li><strong>Naranja (1):</strong> Valores anormales/presencia del factor</li>
+            </ul>
+            <p><strong>Observaciones clave:</strong> Los pacientes con enfermedades cardiovasculares muestran mayor prevalencia de factores de riesgo como colesterol elevado, glucosa alta y sobrepeso.</p>
+        </div>
+    </div>
+
+    <div class="chart-section">
+        <h2>🔥 Mapa de Calor - Matriz de Correlación</h2>
+        <img src="heatmap.png" alt="Mapa de calor de correlaciones" class="chart-img">
+        <div class="description">
+            <p>Este mapa de calor muestra las correlaciones entre todas las variables del dataset después de limpiar los datos (eliminando outliers y valores inconsistentes).</p>
+            <ul>
+                <li><strong>Colores cálidos (rojo/naranja):</strong> Correlación positiva</li>
+                <li><strong>Colores fríos (azul):</strong> Correlación negativa</li>
+                <li><strong>Negro (0.0):</strong> Sin correlación</li>
+            </ul>
+            <p><strong>Correlaciones importantes:</strong> Se observa una correlación positiva notable entre el peso y la altura (0.7), y algunas correlaciones menores entre otros factores de riesgo.</p>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px;">
+        <a href="#" onclick="location.reload()" class="button">🔄 Actualizar Gráficos</a>
+        <a href="medical_visualizer.py" download class="button">📥 Descargar Código Python</a>
+    </div>
+
+    <footer style="text-align: center; margin-top: 40px; color: #777; border-top: 1px solid #ddd; padding-top: 20px;">
+        <p>Visualización generada con Python, Pandas, Seaborn y Matplotlib</p>
+        <p>Datos de examinación médica - Análisis de factores de riesgo cardiovascular</p>
+    </footer>
+</body>
+</html>
